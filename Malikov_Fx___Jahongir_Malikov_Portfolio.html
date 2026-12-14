@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jahongir Malikov | Malikov Fx — Forex & XAU/USD Trader</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090b10;
+      color: #f1f5f9;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(17, 22, 33, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-300 overflow-x-hidden">
+
+  <!-- Live Market Ticker (XAU/USD Prioritized) -->
+  <div class="bg-[#0d111a] border-b border-white/10 py-2 overflow-hidden text-xs font-mono">
+    <div class="ticker-track flex gap-10">
+      <div class="flex items-center gap-2">
+        <span class="text-amber-400 font-bold">XAU/USD (GOLD)</span>
+        <span class="text-white">2,658.40</span>
+        <span class="text-emerald-400">+1.24%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">EUR/USD</span>
+        <span class="text-white">1.0845</span>
+        <span class="text-emerald-400">+0.32%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">GBP/USD</span>
+        <span class="text-white">1.2712</span>
+        <span class="text-rose-400">-0.18%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">USD/JPY</span>
+        <span class="text-white">153.80</span>
+        <span class="text-emerald-400">+0.45%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">DXY</span>
+        <span class="text-white">104.22</span>
+        <span class="text-rose-400">-0.21%</span>
+      </div>
+      <!-- Duplicate items for seamless infinite scroll -->
+      <div class="flex items-center gap-2">
+        <span class="text-amber-400 font-bold">XAU/USD (GOLD)</span>
+        <span class="text-white">2,658.40</span>
+        <span class="text-emerald-400">+1.24%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">EUR/USD</span>
+        <span class="text-white">1.0845</span>
+        <span class="text-emerald-400">+0.32%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">GBP/USD</span>
+        <span class="text-white">1.2712</span>
+        <span class="text-rose-400">-0.18%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">USD/JPY</span>
+        <span class="text-white">153.80</span>
+        <span class="text-emerald-400">+0.45%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">DXY</span>
+        <span class="text-white">104.22</span>
+        <span class="text-rose-400">-0.21%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-[#090b10]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-bold text-slate-950 font-mono text-lg shadow-lg shadow-amber-500/20">
+          M
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-white">Malikov <span class="text-amber-400">Fx</span></span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300 font-medium">
+        <a href="#portfolio" class="hover:text-amber-400 transition">Portfolio & Yondashuv</a>
+        <a href="#performance" class="hover:text-amber-400 transition">Statistika</a>
+        <a href="#calculator" class="hover:text-amber-400 transition">Risk Kalkulyator</a>
+        <a href="#contact" class="hover:text-amber-400 transition">Bog'lanish</a>
+      </nav>
+
+      <a href="https://t.me/MalikovFx2703" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm px-4 py-2 rounded-lg transition shadow-lg shadow-amber-500/20">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span>Telegram Kanal</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-amber-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          FOREX & XAU/USD (GOLD) SPECIALIST
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+          Jahongir Malikov — <br />
+          <span class="gold-gradient">Oltin va Forex bozorida</span> intizomli savdo.
+        </h1>
+
+        <p class="text-slate-400 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+          3+ yillik amaliy tajriba asosida XAU/USD (Oltin) va asosiy valyuta juftliklarida texnik tahlil, likvidlik hamda qat'iy risk-menejmentga tayangan shaxsiy treyding portfeli.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://t.me/MalikovFx2703" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/25">
+            <span>Telegram orqali bog'lanish</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+          <a href="#performance"
+             class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-6 py-3.5 rounded-xl transition">
+            <span>Statistikani ko'rish</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Metrics Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16">
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-slate-400 text-xs font-mono uppercase tracking-wider mb-1">Bozor tajribasi</p>
+          <p class="text-3xl font-extrabold text-white font-mono">3+ Yil</p>
+          <p class="text-amber-400 text-xs mt-1">Real bozor amaliyoti</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-slate-400 text-xs font-mono uppercase tracking-wider mb-1">Asosiy aktiv</p>
+          <p class="text-3xl font-extrabold text-amber-400 font-mono">XAU/USD</p>
+          <p class="text-slate-400 text-xs mt-1">Oltin & Major Forex</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-slate-400 text-xs font-mono uppercase tracking-wider mb-1">O'rtacha Risk : Foyda</p>
+          <p class="text-3xl font-extrabold text-emerald-400 font-mono">1 : 3.2</p>
+          <p class="text-slate-400 text-xs mt-1">Har bir bitimda nazorat</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-slate-400 text-xs font-mono uppercase tracking-wider mb-1">Maksimal Risk / Bitim</p>
+          <p class="text-3xl font-extrabold text-white font-mono">1% – 2%</p>
+          <p class="text-slate-400 text-xs mt-1">Kapitalni himoya qilish</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio & Trading Philosophy Section -->
+  <section id="portfolio" class="py-16 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-12">
+        <span class="text-amber-400 font-mono text-xs uppercase tracking-widest">Shaxsiy Portfolio</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Savdo falsafasi va asosiy yo'nalishlar</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-bold mb-5">
+            01
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">XAU/USD (Oltin) Fokus</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Oltin bozorining yuqori volatilligi va London/Nyu-York sessiyalaridagi likvidlik harakatlarini chuqur tahlil qilish orqali aniq kirish nuqtalarini topish.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-bold mb-5">
+            02
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Struktura va Price Action</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Ortiqcha indikatorlarsiz, toza grafik: bozor strukturasi (BOS/CHoCH), muhim qo'llab-quvvatlash/qarshilik zonalari va institutsional order-bloklar asosida qaror qabul qilish.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-bold mb-5">
+            03
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Qat'iy Risk-Menejment</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Treydingda asosiy maqsad — avval kapitalni saqlash, keyin ko'paytirish. Har bir pozitsiya oldindan hisoblangan Stop-Loss va kamida 1:3 Risk/Reward nisbati bilan ochiladi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Recent Gold & Forex Trades Table -->
+      <div class="mt-10 glass-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-white">Portfolio — So'nggi kuzatuv va bitim namunalari</h3>
+            <p class="text-slate-400 text-sm">XAU/USD bozoridagi texnik tahlil va natijalar arxivi</p>
+          </div>
+          <a href="https://t.me/MalikovFx2703" target="_blank" rel="noopener noreferrer"
+             class="text-amber-400 hover:text-amber-300 text-sm font-mono inline-flex items-center gap-1.5">
+            <span>Batafsil tahlillar Telegramda</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-white/10 text-slate-400 font-mono text-xs">
+                <th class="py-3 pr-4">Aktiv</th>
+                <th class="py-3 px-4">Yo'nalish</th>
+                <th class="py-3 px-4">Sessiya</th>
+                <th class="py-3 px-4">Risk : Foyda</th>
+                <th class="py-3 pl-4 text-right">Natija</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 font-mono">
+              <tr>
+                <td class="py-3.5 pr-4 font-bold text-amber-400">XAU/USD</td>
+                <td class="py-3.5 px-4 text-emerald-400">BUY (Long)</td>
+                <td class="py-3.5 px-4 text-slate-300">New York</td>
+                <td class="py-3.5 px-4 text-slate-300">1 : 3.5</td>
+                <td class="py-3.5 pl-4 text-right text-emerald-400 font-bold">+3.5R (+140 pips)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-bold text-amber-400">XAU/USD</td>
+                <td class="py-3.5 px-4 text-rose-400">SELL (Short)</td>
+                <td class="py-3.5 px-4 text-slate-300">London</td>
+                <td class="py-3.5 px-4 text-slate-300">1 : 2.8</td>
+                <td class="py-3.5 pl-4 text-right text-emerald-400 font-bold">+2.8R (+112 pips)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-bold text-white">EUR/USD</td>
+                <td class="py-3.5 px-4 text-emerald-400">BUY (Long)</td>
+                <td class="py-3.5 px-4 text-slate-300">London / NY</td>
+                <td class="py-3.5 px-4 text-slate-300">1 : 3.0</td>
+                <td class="py-3.5 pl-4 text-right text-emerald-400 font-bold">+3.0R (+60 pips)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-bold text-amber-400">XAU/USD</td>
+                <td class="py-3.5 px-4 text-rose-400">SELL (Short)</td>
+                <td class="py-3.5 px-4 text-slate-300">New York</td>
+                <td class="py-3.5 px-4 text-slate-300">1 : 1.0 (SL)</td>
+                <td class="py-3.5 pl-4 text-right text-rose-400 font-bold">-1.0R (-40 pips)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Equity Curve Chart Section -->
+  <section id="performance" class="py-16 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-amber-400 font-mono text-xs uppercase tracking-widest">Kapital Dinamikasi</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Portfolio o'sish egri chizig'i (Namuna)</h2>
+          </div>
+
+          <div class="inline-flex bg-[#090b10] p-1 rounded-xl border border-white/10 font-mono text-xs">
+            <button onclick="updateChart('3M')" id="btn-3M" class="period-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">3M</button>
+            <button onclick="updateChart('6M')" id="btn-6M" class="period-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">6M</button>
+            <button onclick="updateChart('1Y')" id="btn-1Y" class="period-btn px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold transition">1Y</button>
+            <button onclick="updateChart('ALL')" id="btn-ALL" class="period-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">3Y+</button>
+          </div>
+        </div>
+
+        <div class="h-[300px] sm:h-[360px] w-full">
+          <canvas id="equityChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk & Lot Size Calculator -->
+  <section id="calculator" class="py-16 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="text-amber-400 font-mono text-xs uppercase tracking-widest">Treyder Vositasi</span>
+        <h2 class="text-3xl font-bold text-white mt-2">XAU/USD & Forex Risk Kalkulyatori</h2>
+        <p class="text-slate-400 text-sm mt-1">Bitim ochishdan oldin depozitga mos lot hajmi va kutilayotgan foydani hisoblang.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div>
+            <label for="balance" class="block text-xs font-mono text-slate-400 uppercase mb-2">Depozit miqdori ($)</label>
+            <input type="number" id="balance" value="5000" min="10" step="100"
+                   class="w-full bg-[#090b10] border border-white/10 rounded-xl px-4 py-3 text-white font-mono focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="riskPercent" class="block text-xs font-mono text-slate-400 uppercase mb-2">Risk foizi (%)</label>
+              <input type="number" id="riskPercent" value="1" min="0.1" max="100" step="0.1"
+                     class="w-full bg-[#090b10] border border-white/10 rounded-xl px-4 py-3 text-white font-mono focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label for="stopLoss" class="block text-xs font-mono text-slate-400 uppercase mb-2">Stop-Loss (Pips)</label>
+              <input type="number" id="stopLoss" value="50" min="1" step="5"
+                     class="w-full bg-[#090b10] border border-white/10 rounded-xl px-4 py-3 text-white font-mono focus:outline-none focus:border-amber-500">
+            </div>
+          </div>
+
+          <div>
+            <label for="rrRatio" class="block text-xs font-mono text-slate-400 uppercase mb-2">Risk : Foyda nisbati (1 : X)</label>
+            <input type="number" id="rrRatio" value="3" min="0.5" max="20" step="0.5"
+                   class="w-full bg-[#090b10] border border-white/10 rounded-xl px-4 py-3 text-white font-mono focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-8 border-amber-500/20">
+          <h3 class="text-sm font-mono text-amber-400 uppercase tracking-wider mb-6">Hisob-kitob natijasi</h3>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-[#090b10] border border-white/5 rounded-xl p-4">
+              <p class="text-xs text-slate-400 font-mono mb-1">Tavsiya etilgan Lot</p>
+              <p id="resLot" class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">0.10</p>
+            </div>
+            <div class="bg-[#090b10] border border-white/5 rounded-xl p-4">
+              <p class="text-xs text-slate-400 font-mono mb-1">Maksimal Yo'qotish</p>
+              <p id="resRiskDollar" class="text-2xl sm:text-3xl font-extrabold text-rose-400 font-mono">-$50.00</p>
+            </div>
+          </div>
+
+          <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-emerald-300 font-mono uppercase">Kutilayotgan sof foyda (TP)</p>
+              <p class="text-xs text-slate-400 mt-0.5">Tanlangan Risk:Reward asosida</p>
+            </div>
+            <p id="resProfitDollar" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">+$150.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Telegram CTA Section -->
+  <section id="contact" class="py-20 border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-amber-500/10 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-mono text-xs mb-4">
+            @MalikovFx2703
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+            Bozor tahlillari va hamkorlik uchun
+          </h2>
+          <p class="text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
+            Oltin (XAU/USD) bo'yicha kunlik texnik qarashlar, bozor sharhlari va shaxsiy savdo tajribam bilan Telegram sahifamda tanishishingiz mumkin.
+          </p>
+
+          <a href="https://t.me/MalikovFx2703" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base px-8 py-4 rounded-xl transition shadow-xl shadow-amber-500/25">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <span>t.me/MalikovFx2703 ga o'tish</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Risk Disclaimer -->
+  <footer class="border-t border-white/10 py-10 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-slate-400">© 2026 Jahongir Malikov (Malikov Fx). Barcha huquqlar himoyalangan.</p>
+      <p class="max-w-lg text-center sm:text-right">
+        Risk haqida ogohlantirish: Forex va XAU/USD bozorlarida savdo qilish yuqori moliyaviy risk bilan bog'liq. Saytdagi ma'lumotlar faqat axborot va portfolio maqsadida taqdim etilgan.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Equity Curve Data & Chart Initialization
+    const chartDataMap = {
+      '3M': {
+        labels: ['1-oy', '2-oy', '3-oy'],
+        data: [100, 114, 129]
+      },
+      '6M': {
+        labels: ['1-oy', '2-oy', '3-oy', '4-oy', '5-oy', '6-oy'],
+        data: [100, 108, 119, 115, 134, 152]
+      },
+      '1Y': {
+        labels: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'],
+        data: [100, 109, 118, 114, 128, 141, 139, 156, 172, 168, 189, 212]
+      },
+      'ALL': {
+        labels: ['2023 Q1', '2023 Q3', '2024 Q1', '2024 Q3', '2025 Q1', '2025 Q3', '2026'],
+        data: [100, 124, 158, 195, 240, 298, 365]
+      }
+    };
+
+    const ctx = document.getElementById('equityChart').getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 350);
+    gradient.addColorStop(0, 'rgba(245, 158, 11, 0.35)');
+    gradient.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
+
+    const equityChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: chartDataMap['1Y'].labels,
+        datasets: [{
+          label: 'Kapital indeksi (%)',
+          data: chartDataMap['1Y'].data,
+          borderColor: '#f59e0b',
+          backgroundColor: gradient,
+          borderWidth: 3,
+          pointBackgroundColor: '#fbbf24',
+          pointBorderColor: '#090b10',
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111621',
+            titleColor: '#f8fafc',
+            bodyColor: '#fbbf24',
+            borderColor: 'rgba(255,255,255,0.1)',
+            borderWidth: 1,
+            padding: 10
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(255,255,255,0.04)' },
+            ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } }
+          },
+          y: {
+            grid: { color: 'rgba(255,255,255,0.04)' },
+            ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } }
+          }
+        }
+      }
+    });
+
+    function updateChart(period) {
+      equityChart.data.labels = chartDataMap[period].labels;
+      equityChart.data.datasets[0].data = chartDataMap[period].data;
+      equityChart.update();
+
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-bold');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById('btn-' + period);
+      activeBtn.classList.remove('text-slate-400');
+      activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'font-bold');
+    }
+
+    // 2. XAU/USD & Forex Risk & Lot Size Calculator
+    const balanceInput = document.getElementById('balance');
+    const riskInput = document.getElementById('riskPercent');
+    const slInput = document.getElementById('stopLoss');
+    const rrInput = document.getElementById('rrRatio');
+
+    function calculateRisk() {
+      const balance = parseFloat(balanceInput.value) || 0;
+      const riskPct = parseFloat(riskInput.value) || 0;
+      const slPips = parseFloat(slInput.value) || 1;
+      const rr = parseFloat(rrInput.value) || 1;
+
+      const riskAmount = balance * (riskPct / 100);
+      // Standard pip value ~$10 per 1.0 lot for XAU/USD (0.10 move) & major USD pairs
+      const lotSize = riskAmount / (slPips * 10);
+      const profitAmount = riskAmount * rr;
+
+      document.getElementById('resLot').textContent = lotSize.toFixed(2);
+      document.getElementById('resRiskDollar').textContent = `-$${riskAmount.toFixed(2)}`;
+      document.getElementById('resProfitDollar').textContent = `+$${profitAmount.toFixed(2)}`;
+    }
+
+    [balanceInput, riskInput, slInput, rrInput].forEach(el => {
+      el.addEventListener('input', calculateRisk);
+    });
+
+    // Run initial calculation on load
+    calculateRisk();
+  </script>
+</body>
+</html>
